@@ -1,0 +1,131 @@
+# Betting Analytics Configuration
+
+# The Odds API Configuration
+odds_api:
+  base_url: "https://api.the-odds-api.com/v4"
+  api_key: "bbf16f980aca8b22f65f5d963708ba08"
+  default_regions: ["us", "us2", "eu"]
+  default_markets: ["h2h", "spreads", "totals", "outrights"]
+  sports:
+    - americanfootball_nfl
+    - basketball_nba
+    - icehockey_nhl
+    - baseball_mlb
+    - basketball_ncaab
+    - americanfootball_ncaaf
+
+  # Rate limiting
+  requests_per_month: 500  # Adjust based on your subscription
+  cache_duration: 300  # seconds (5 minutes)
+
+# Data Storage
+storage:
+  type: "sqlite"  # Options: sqlite, postgres, mongodb
+  sqlite:
+    path: "./data/betting_analytics.db"
+  cache:
+    enabled: true
+    type: "memory"  # Options: memory, redis
+    ttl: 300  # seconds
+
+# +EV Calculation Parameters
+ev_calculation:
+  # Minimum edge required to flag as +EV
+  min_edge_percentage: 2.0  # 2%
+
+  # Sharp books used as reference (typically have more accurate lines)
+  sharp_books: ["pinnacle", "bookmaker", "circa"]
+
+  # Devigging method
+  devig_method: "multiplicative"  # Options: multiplicative, additive, power, shin
+
+  # Vig assumption for unknown markets
+  assumed_vig: 0.05  # 5%
+
+# Correlation Analysis
+correlation:
+  # Minimum sample size for correlation calculation
+  min_sample_size: 100
+
+  # Correlation strength thresholds
+  strong_correlation: 0.7
+  moderate_correlation: 0.4
+  weak_correlation: 0.2
+
+  # SGP correlation penalties (sportsbook markup on correlated parlays)
+  sgp_penalty_estimate: 0.15  # 15% typical markup
+
+# Parlay Builder
+parlay_builder:
+  # Maximum number of legs
+  max_legs: 12
+  min_legs: 2
+
+  # Risk parameters
+  max_parlay_odds: 1000  # American odds
+  recommended_max_legs: 4  # For optimal +EV
+
+  # Filtering
+  min_leg_ev: 1.0  # Minimum 1% +EV per leg
+  exclude_heavy_juice: true
+  max_juice_threshold: -120  # Don't include legs worse than -120
+
+# Hedge Calculator
+hedge:
+  # Hedge trigger thresholds
+  min_hedge_profit_percentage: 10.0  # Minimum 10% guaranteed profit to suggest hedge
+
+  # Commission/vig to account for when hedging
+  assumed_hedge_vig: 0.05
+
+  # Partial hedge options
+  allow_partial_hedges: true
+  partial_hedge_percentages: [25, 50, 75, 100]
+
+# Live Monitoring
+monitoring:
+  # Update intervals (seconds)
+  live_odds_refresh: 30
+  line_movement_refresh: 60
+
+  # Alerts
+  alerts_enabled: true
+  alert_thresholds:
+    ev_threshold: 3.0  # Alert on 3%+ EV
+    line_movement: 1.5  # Alert on 1.5+ point line movement
+    odds_movement: 20  # Alert on 20+ point odds movement
+
+  # Notification methods
+  notifications:
+    console: true
+    email: false
+    webhook: false
+
+# Betting Bankroll Management
+bankroll:
+  # Kelly Criterion settings
+  use_kelly: true
+  kelly_fraction: 0.25  # Quarter Kelly (conservative)
+
+  # Bet sizing
+  max_bet_percentage: 5.0  # Max 5% of bankroll per bet
+  min_bet_amount: 10  # Minimum bet in currency units
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_to_file: true
+  log_file_path: "./logs/betting_analytics.log"
+
+# Advanced Features
+advanced:
+  # Monte Carlo simulation parameters
+  simulation_iterations: 10000
+
+  # Machine learning for line prediction
+  ml_enabled: false
+  ml_model_path: "./models/line_predictor.pkl"
+
+  # Arbitrage detection
+  arbitrage_enabled: true
+  min_arbitrage_percentage: 0.5  # 0.5% minimum arb
