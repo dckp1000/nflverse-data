@@ -1,0 +1,12 @@
+{
+  "name": "generate-alerts",
+  "version": "1.0.0",
+  "description": "Generate alerts for users based on +EV bets",
+  "main": "index.js",
+  "scripts": {
+    "test": "node index.js"
+  },
+  "dependencies": {
+    "node-appwrite": "^11.0.0"
+  }
+}

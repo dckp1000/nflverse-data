@@ -1,0 +1,13 @@
+{
+  "name": "fetch-odds",
+  "version": "1.0.0",
+  "description": "Fetch real-time odds from The Odds API",
+  "main": "index.js",
+  "scripts": {
+    "test": "node index.js"
+  },
+  "dependencies": {
+    "node-appwrite": "^11.0.0",
+    "axios": "^1.6.0"
+  }
+}
