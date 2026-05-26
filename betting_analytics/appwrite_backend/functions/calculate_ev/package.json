@@ -1,0 +1,12 @@
+{
+  "name": "calculate-ev",
+  "version": "1.0.0",
+  "description": "Calculate +EV using RPE v4.0 algorithm",
+  "main": "index.js",
+  "scripts": {
+    "test": "node index.js"
+  },
+  "dependencies": {
+    "node-appwrite": "^11.0.0"
+  }
+}
