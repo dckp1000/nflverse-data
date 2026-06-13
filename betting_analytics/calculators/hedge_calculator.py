@@ -75,10 +75,9 @@ class HedgeCalculator:
         # Calculate potential payout from original bet
         potential_payout = original_bet * original_decimal
 
-        # Calculate hedge amount for guaranteed profit
-        # hedge_amount * hedge_decimal = potential_payout - hedge_amount
-        # Solving for hedge_amount:
-        hedge_amount = potential_payout / (hedge_decimal + 1)
+        # Calculate hedge amount for guaranteed profit.
+        # Equal payout condition: hedge_amount * hedge_decimal = potential_payout
+        hedge_amount = potential_payout / hedge_decimal
 
         # Calculate guaranteed profit
         # If original wins: potential_payout - original_bet - hedge_amount
