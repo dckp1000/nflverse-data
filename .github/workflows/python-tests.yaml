@@ -1,0 +1,33 @@
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'betting_analytics/**'
+      - 'pytest.ini'
+      - '.github/workflows/python-tests.yaml'
+  pull_request:
+    paths:
+      - 'betting_analytics/**'
+      - 'pytest.ini'
+      - '.github/workflows/python-tests.yaml'
+  workflow_dispatch:
+
+name: python-tests
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install numpy pandas scipy requests pyyaml \
+            pytest pytest-asyncio pytest-cov
+
+      - name: Run pytest with coverage
+        run: pytest --cov=betting_analytics --cov-report=term-missing
