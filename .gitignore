@@ -5,3 +5,10 @@
 .DS_Store
 .Renviron
 archive
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
